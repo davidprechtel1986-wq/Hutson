@@ -725,3 +725,14 @@ footer small{color:#9a92c4}
 footer nav a.kofi-link{color:#ff8a84;font-weight:700}
 footer nav a.kofi-link:hover{color:#ffb3af}
 @media(max-width:620px){.kofi-box{flex-direction:column;align-items:stretch;text-align:center}.kofi-box .btn.kofi{width:100%}.hero .btns .btn.kofi{flex-basis:100%}}
+
+/* Epic Games / Fortnite Creator-Code DAVIDP (Support-Bereich) */
+.epic-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 22px;margin:0 0 20px;border:1px solid rgba(62,232,255,.45);box-shadow:0 0 0 1px rgba(62,232,255,.12),0 0 28px -10px rgba(62,232,255,.55)}
+.epic-copy{flex:1 1 280px;min-width:0}
+.epic-title{display:block;font-family:"AntonL",Impact,sans-serif;font-size:26px;letter-spacing:1px;text-transform:uppercase;color:#fff;margin-bottom:6px}
+.epic-copy p{margin:0;color:#ddd5ff}
+.epic-copy p b{color:#3ee8ff}
+.epic-code-line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:0 0 auto}
+.epic-code-line code{font:700 26px/1.2 ui-monospace,Consolas,monospace;letter-spacing:4px;color:#fff;background:rgba(11,6,32,.6);padding:8px 16px;border:1px solid rgba(255,43,214,.55);border-radius:10px;box-shadow:0 0 14px -4px rgba(255,43,214,.7);user-select:all}
+.btn.epic-copy{white-space:nowrap}
+@media(max-width:620px){.epic-box{flex-direction:column;align-items:stretch;text-align:center}.epic-code-line{justify-content:center}.epic-code-line .btn{flex:1 1 auto}}
