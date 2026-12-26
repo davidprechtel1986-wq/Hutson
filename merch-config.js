@@ -37,11 +37,6 @@ window.MERCH = {
     { id:"buttons", cat:"zuhause", shop:"spreadshop", name:"Buttons (5er-Set)", sub:"Zum Anstecken", price:"9,99", img:"merch/merch-buttons.jpg", soon:true, link:"" },
     { id:"schluesselanhaenger", cat:"zuhause", shop:"spreadshop", name:"Schlüsselanhänger", sub:"Aluminium", price:"9,99", img:"merch/merch-schluesselanhaenger.jpg", soon:true, link:"" },
 
-
-    /* ---------- Weihnachten (Spreadshop) ---------- */
-    { id:"baumanhaenger", cat:"weihnachten", shop:"spreadshop", name:"Christbaum-Anhänger „Stern“", sub:"Keramik", price:"9,99", img:"merch/merch-baumanhaenger.jpg", badge:"XMAS", soon:true, link:"" },
-    { id:"weihnachtsmuetze", cat:"weihnachten", shop:"spreadshop", name:"Weihnachtsmütze", sub:"Mit Hutsi-Druck", price:"14,99", img:"merch/merch-weihnachtsmuetze.jpg", badge:"XMAS", soon:true, link:"" },
-
     /* ---------- Bald verfügbar (Phase 2) ---------- */
     { id:"handyhuelle", cat:"bald", shop:"fourthwall", name:"Handyhülle", sub:"iPhone & Samsung", price:"19,99", img:"merch/merch-handyhuelle.jpg", soon:true, link:"" },
     { id:"decke", cat:"bald", shop:"fourthwall", name:"Kuscheldecke", sub:"Fleece", price:"49,99", img:"merch/merch-decke.jpg", soon:true, link:"" },
