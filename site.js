@@ -255,6 +255,50 @@
   renderEmbed(); showBanner(false);
 
   /* ---------- Einblend-Animation ---------- */
+
+  /* ---------- Overlay-Katalog (20 Studio-Designs) + Lightbox ---------- */
+  var OV = (S.overlays||[]).filter(function(o){return has(o.src)});
+  var ovGrid = $("overlayGrid"), ovFilters = $("ovFilters");
+  if (ovGrid && OV.length) {
+    var renderOv = function(cat) {
+      var list = (cat && cat !== "all") ? OV.filter(function(o){return o.cat === cat}) : OV;
+      var lbList = list.map(function(o){
+        return { src: o.src, title: "#" + o.num + " — " + o.name + " (" + o.genre + ") · " + o.desc };
+      });
+      ovGrid.innerHTML = list.map(function(o, i){
+        return '<button type="button" class="ov-card" data-i="'+i+'" aria-label="Overlay #'+esc(o.num)+' '+esc(o.name)+' vergrößern">' +
+          '<div class="ov-thumb">' +
+            '<img src="'+esc(o.src)+'" alt="Stream-Overlay #'+esc(o.num)+' '+esc(o.name)+'" loading="lazy" width="960" height="540">' +
+            '<span class="ov-num">#'+esc(o.num)+'</span>' +
+            '<span class="ov-genre">'+esc(o.genre)+'</span>' +
+          '</div>' +
+          '<div class="ov-meta">' +
+            '<div class="ov-title">'+esc(o.name)+'</div>' +
+            '<div class="ov-desc">'+esc(o.desc)+'</div>' +
+          '</div>' +
+        '</button>';
+      }).join("");
+      ovGrid.onclick = function(e){
+        var b = e.target.closest(".ov-card");
+        if (b) show(+b.dataset.i, lbList);
+      };
+    };
+    renderOv("all");
+    if (ovFilters) {
+      ovFilters.onclick = function(e){
+        var t = e.target.closest(".ov-tab");
+        if (!t) return;
+        ovFilters.querySelectorAll(".ov-tab").forEach(function(el){
+          el.classList.remove("is-active");
+          el.setAttribute("aria-selected", "false");
+        });
+        t.classList.add("is-active");
+        t.setAttribute("aria-selected", "true");
+        renderOv(t.dataset.cat);
+      };
+    }
+  }
+
   var R = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !/[?&]static/.test(location.search)) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {rootMargin:"0px 0px -8% 0px"});

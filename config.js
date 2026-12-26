@@ -250,6 +250,189 @@ window.SITE = {
 
   /* Impressum: steht direkt in der Datei impressum.html (bitte dort ändern). */
 
+  overlays: [
+  {
+    "num": "01",
+    "slug": "01-cyberpunk-neon",
+    "name": "CYBERPUNK NEON",
+    "genre": "Sci-Fi / Action",
+    "cat": "scifi",
+    "desc": "Futuristisches Magenta/Cyan-Design mit abgeschrägten Cyber-Kanten, Holo-Alerts, Glitch-Akzenten und 6 Neon-Stickern.",
+    "src": "overlays/01-cyberpunk-neon.webp"
+  },
+  {
+    "num": "02",
+    "slug": "02-palworld-adventure",
+    "name": "PALWORLD ADVENTURE",
+    "genre": "Survival / Adventure",
+    "cat": "gaming",
+    "desc": "Leuchtendes Pal-Sphären-Cyan & Smaragdgrün mit Catch-Alert, Abenteuer-HUD und Hutsi- & Pal-Stickern.",
+    "src": "overlays/02-palworld-adventure.webp"
+  },
+  {
+    "num": "03",
+    "slug": "03-fortnite-victory",
+    "name": "FORTNITE VICTORY GLOW",
+    "genre": "Battle Royale",
+    "cat": "gaming",
+    "desc": "Kräftiges Electric-Blue & Sieger-Gold mit Victory-Royale-Alert, dynamischen Schrägkanten und Kronen-/Loot-Stickern.",
+    "src": "overlays/03-fortnite-victory.webp"
+  },
+  {
+    "num": "04",
+    "slug": "04-cozy-pastel-cafe",
+    "name": "COZY PASTEL CAFÉ",
+    "genre": "Cozy / Lifestyle",
+    "cat": "cozy",
+    "desc": "Warmes Creme-, Matcha- & Pfirsich-Design mit weichen Kanten, Kaffee-Alert und liebevollen Cozy-Stickern.",
+    "src": "overlays/04-cozy-pastel-cafe.webp"
+  },
+  {
+    "num": "05",
+    "slug": "05-dark-minimal-pro",
+    "name": "DARK MINIMAL PRO",
+    "genre": "E-Sports / Pro",
+    "cat": "pro",
+    "desc": "Ultra-cleanes Carbon-Schwarz mit Weiß & Gold-Akzenten, E-Sports-Alerts und edlen Pro-Badges.",
+    "src": "overlays/05-dark-minimal-pro.webp"
+  },
+  {
+    "num": "06",
+    "slug": "06-anime-sakura-night",
+    "name": "ANIME SAKURA NIGHT",
+    "genre": "Anime / VTuber",
+    "cat": "cozy",
+    "desc": "Verträumtes Kirschblüten-Rosa & Nacht-Indigo mit Torii-Szenerie, Sakura-Alert und Anime-Stickern.",
+    "src": "overlays/06-anime-sakura-night.webp"
+  },
+  {
+    "num": "07",
+    "slug": "07-retro-arcade-80s",
+    "name": "RETRO ARCADE 80s",
+    "genre": "Retro / Arcade",
+    "cat": "gaming",
+    "desc": "Authentischer 80er-Synthwave-Look mit Neon-Raster, 1UP-Münz-Alert und Pixel-Arcade-Stickern.",
+    "src": "overlays/07-retro-arcade-80s.webp"
+  },
+  {
+    "num": "08",
+    "slug": "08-horror-bloodmoon",
+    "name": "HORROR BLOODMOON",
+    "genre": "Horror / Thriller",
+    "cat": "gaming",
+    "desc": "Düsteres Blutrot & Nebel-Schwarz mit Jumpscare-Alert, Blutmond-Kulisse und Totenkopf-/Warn-Stickern.",
+    "src": "overlays/08-horror-bloodmoon.webp"
+  },
+  {
+    "num": "09",
+    "slug": "09-fantasy-dragonfire",
+    "name": "FANTASY DRAGONFIRE",
+    "genre": "RPG / Fantasy",
+    "cat": "scifi",
+    "desc": "Edles Gold, Smaragd & Obsidian mit verzierten Rahmen, Quest-Complete-Alert und Runen-/Schwert-Stickern.",
+    "src": "overlays/09-fantasy-dragonfire.webp"
+  },
+  {
+    "num": "10",
+    "slug": "10-minecraft-silberstadt",
+    "name": "MINECRAFT SILBERSTADT",
+    "genre": "Minecraft / Sandbox",
+    "cat": "gaming",
+    "desc": "Echter Voxel-Look in Diamant-Cyan & Stein-Optik mit Achievement-Alert und Block-/Spitzhacken-Stickern.",
+    "src": "overlays/10-minecraft-silberstadt.webp"
+  },
+  {
+    "num": "11",
+    "slug": "11-just-chatting-podcast",
+    "name": "JUST CHATTING STUDIO",
+    "genre": "Talk / Podcast",
+    "cat": "cozy",
+    "desc": "Warmes Studio-Amber & Frosted-Glass-Look mit Superchat-Alert, On-Air-HUD und Mikrofon-/Talk-Stickern.",
+    "src": "overlays/11-just-chatting-podcast.webp"
+  },
+  {
+    "num": "12",
+    "slug": "12-fps-tactical-ops",
+    "name": "FPS TACTICAL OPS",
+    "genre": "Tactical Shooter",
+    "cat": "gaming",
+    "desc": "Militär-HUD in Stealth-Grau & Radar-Grün mit Zielkreuz-Rahmen, Killstreak-Alert und Tactical-Stickern.",
+    "src": "overlays/12-fps-tactical-ops.webp"
+  },
+  {
+    "num": "13",
+    "slug": "13-ice-frost-crystal",
+    "name": "ICE & FROST CRYSTAL",
+    "genre": "Elemental / Clean",
+    "cat": "scifi",
+    "desc": "Kristallklares Gletscher-Blau & Frost-Weiß mit Polarlicht-Kulisse, Freeze-Alert und Eis-Kristall-Stickern.",
+    "src": "overlays/13-ice-frost-crystal.webp"
+  },
+  {
+    "num": "14",
+    "slug": "14-solar-gold-luxury",
+    "name": "SOLAR GOLD LUXURY",
+    "genre": "Luxury / VIP",
+    "cat": "pro",
+    "desc": "Tiefschwarz & Champagner-Gold mit Art-Deco-Linien, VIP-Prestige-Alert und Kronen-/Diamant-Stickern.",
+    "src": "overlays/14-solar-gold-luxury.webp"
+  },
+  {
+    "num": "15",
+    "slug": "15-kawaii-candy-pop",
+    "name": "KAWAII CANDY POP",
+    "genre": "Kawaii / Fun",
+    "cat": "cozy",
+    "desc": "Verspielter Pastell-Regenbogen mit glossy Bubble-Frames, Sparkle-Alert und Candy-/Herz-Stickern.",
+    "src": "overlays/15-kawaii-candy-pop.webp"
+  },
+  {
+    "num": "16",
+    "slug": "16-gta-street-racing",
+    "name": "GTA STREET RACING",
+    "genre": "Racing / RP",
+    "cat": "gaming",
+    "desc": "Asphalt-Schwarz & Turbo-Rot mit Speed-Linien, Nitro-Alert und Tacho-/Flammen-Stickern.",
+    "src": "overlays/16-gta-street-racing.webp"
+  },
+  {
+    "num": "17",
+    "slug": "17-scifi-deep-galaxy",
+    "name": "SCI-FI DEEP GALAXY",
+    "genre": "Space / Sci-Fi",
+    "cat": "scifi",
+    "desc": "Tiefes Galaxie-Violett & Warp-Cyan mit Nebel-Szenerie, Hyperspace-Alert und Raketen-/Planeten-Stickern.",
+    "src": "overlays/17-scifi-deep-galaxy.webp"
+  },
+  {
+    "num": "18",
+    "slug": "18-cozy-nature-survival",
+    "name": "COZY NATURE & SURVIVAL",
+    "genre": "Nature / Survival",
+    "cat": "cozy",
+    "desc": "Warmes Moosgrün & Naturholz mit Lagerfeuer-Funken, Campfire-Alert und Blatt-/Kompass-Stickern.",
+    "src": "overlays/18-cozy-nature-survival.webp"
+  },
+  {
+    "num": "19",
+    "slug": "19-mystic-halloween",
+    "name": "MYSTIC HALLOWEEN",
+    "genre": "Seasonal / Mystic",
+    "cat": "scifi",
+    "desc": "Mystisches Violett & Geister-Grün mit Kürbis-Akzenten, Spooky-Alert und Geist-/Zauberhut-Stickern.",
+    "src": "overlays/19-mystic-halloween.webp"
+  },
+  {
+    "num": "20",
+    "slug": "20-hutson-signature",
+    "name": "HUTSON LIVE SIGNATURE",
+    "genre": "HUTSON Agency Edition",
+    "cat": "pro",
+    "desc": "Die offizielle HUTSON LIVE Signature Edition im Neon-Shield-Look (Blau/Violett/Pink) inkl. echtem HUTSON-Logo & Hutsi-Stickern!",
+    "src": "overlays/20-hutson-signature.webp"
+  }
+],
+
   /* Hosting-Anbieter (für die Datenschutzerklärung). Erst eintragen,
      wenn die Seite online ist, z. B. "IONOS SE, Elgendorfer Str. 57, 56410 Montabaur". */
   hosting: ""
