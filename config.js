@@ -76,7 +76,7 @@ window.SITE = {
     tiktok:    "https://www.tiktok.com/@videospiel.tv",
     youtube:   "https://www.youtube.com/channel/UCEpRciz1yHu58SWeerFHAKw",   // feste Kanal-Adresse (funktioniert auch nach Handle-Änderung)
     facebook:  "",   // z. B. "https://www.facebook.com/DEIN-NAME"
-    instagram: "",   // optional, z. B. "https://www.instagram.com/DEIN-NAME"
+    instagram: "https://www.instagram.com/david.prechtel1986/",
     discord:   "https://discord.gg/erUT47vMTK"
   },
   /* Anzeigenamen unter den Logos (nur Text) */
@@ -85,7 +85,7 @@ window.SITE = {
     tiktok: "@videospiel.tv",
     youtube: "David Hutson2000",
     facebook: "",
-    instagram: "",
+    instagram: "@david.prechtel1986",
     discord: "Community-Server"
   },
 
@@ -119,15 +119,15 @@ window.SITE = {
   /* ---------- Stream-Zeiten ----------
      Tage und Uhrzeiten frei anpassbar. Einträge löschen oder hinzufügen. */
   schedule: [
-    { day: "Montag, 9.11.",      time: "19:00 – 22:00", game: "Fortnite & mehr" },
-    { day: "Dienstag, 10.11.",   time: "19:00 – 22:00", game: "Fortnite & mehr" },
-    { day: "Mittwoch, 11.11.",   time: "19:00 – 22:00", game: "Fortnite & mehr" },
-    { day: "Donnerstag, 12.11.", time: "19:00 – 22:00", game: "Fortnite & mehr" },
-    { day: "Freitag, 13.11.",    time: "19:00 – 22:00", game: "Fortnite & mehr" },
-    { day: "Samstag, 14.11.",    time: "19:00 – 22:00", game: "Fortnite & mehr" },
-    { day: "Sonntag, 15.11.",    time: "19:00 – 22:00", game: "Fortnite & mehr" }
+    { day: "Montag",     time: "19:00 – 22:00", game: "Fortnite" },
+    { day: "Dienstag",   time: "19:00 – 22:00", game: "Minecraft Silberstadt" },
+    { day: "Mittwoch",   time: "19:00 – 22:00", game: "Palworld" },
+    { day: "Donnerstag", time: "19:00 – 22:00", game: "Hutsi LIVE" },
+    { day: "Freitag",    time: "19:00 – 22:00", game: "Fortnite & Palworld" },
+    { day: "Samstag",    time: "19:00 – 22:00", game: "Minecraft Silberstadt" },
+    { day: "Sonntag",    time: "19:00 – 22:00", game: "Hutsi LIVE & Community" }
   ],
-  scheduleNote: "Alle Zeiten in deutscher Zeit (Europe/Berlin).",
+  scheduleNote: "Regulär jeden Abend 19:00 – 22:00 Uhr, deutsche Zeit (Europe/Berlin). Spontane Streams kündige ich zusätzlich auf TikTok und YouTube an.",
 
   /* ---------- Werbung & Media Kit ----------
      Reichweite: NUR echte Zahlen eintragen (z. B. "1.250").
@@ -245,6 +245,21 @@ window.SITE = {
       servers: [],
       buttons: [],
       images: []
+    },
+    {
+      title: "Hutsi LIVE",
+      tag: "Interaktiver KI-Stream-Begleiter · TikTok @videospiel.tv",
+      logo: "hutsi-mascot.jpg",
+      text: "Hutsi LIVE ist mein interaktiver KI-Stream-Begleiter auf TikTok. Hutsi antwortet im Live-Chat, sammelt Punkte mit der Community, startet Chat-Spiele und löst Effekte aus – damit der Stream lebendig bleibt, auch wenn gerade viel im Chat passiert.",
+      facts: ["Live-Chat-Antworten", "Punktesystem", "Chat-Spiele", "Effekte"],
+      servers: [],
+      buttons: [
+        { label: "Hutsi LIVE auf TikTok", url: "https://www.tiktok.com/@videospiel.tv", style: "gold", icon: "web" }
+      ],
+      images: [
+        { src: "hutsi-mascot.jpg", title: "Hutsi LIVE – der KI-Stream-Begleiter" },
+        { src: "hutsi-mascot-original.jpg", title: "Hutsi im HUTSON-LIVE-Hoodie" }
+      ]
     }
   ],
 
@@ -435,5 +450,5 @@ window.SITE = {
 
   /* Hosting-Anbieter (für die Datenschutzerklärung). Erst eintragen,
      wenn die Seite online ist, z. B. "IONOS SE, Elgendorfer Str. 57, 56410 Montabaur". */
-  hosting: ""
+  hosting: "GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA (GitHub Pages)"
 };
