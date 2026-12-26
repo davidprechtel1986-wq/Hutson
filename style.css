@@ -666,3 +666,47 @@ footer small{color:#9a92c4}
 .ov-title{font-family:"AntonL",Impact,sans-serif;font-size:16px;letter-spacing:.8px;color:#fff;text-transform:uppercase}
 .ov-desc{font-size:12.5px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ov-cta{margin-top:24px}
+
+/* ---------- Overlay-Karte: Öffnen + 1-Klick-Anfrage ---------- */
+.ov-card{cursor:default;padding:0}
+.ov-open{display:flex;flex-direction:column;flex:1;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:zoom-in;font:inherit}
+.ov-ask{display:block;width:calc(100% - 20px);margin:0 10px 11px;padding:10px 12px;border:0;cursor:pointer;
+  font-family:"AntonL",Impact,sans-serif;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#1a0640;
+  background:var(--hot);clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+  box-shadow:0 0 14px rgba(255,190,40,.45);transition:transform .15s,filter .15s}
+.ov-ask:hover,.ov-ask:focus-visible{transform:translateY(-1px);filter:brightness(1.12)}
+.ov-ask:focus-visible,.lb-ask:focus-visible,.ovr-form :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.lb-ask{margin-top:4px}
+.lb-ask[hidden]{display:none}
+
+/* ---------- Wunsch-Overlay-Formular ---------- */
+.ovr{margin-top:28px;text-align:left;scroll-margin-top:90px}
+.ovr-title{font-family:"AntonL",Impact,sans-serif;font-weight:400;font-size:clamp(24px,4vw,34px);letter-spacing:1.2px;text-transform:uppercase;color:#fff;margin:2px 0 8px}
+.ovr-lead{color:var(--muted);line-height:1.55;margin-bottom:14px}
+.ovr-lead a{color:var(--cyan)}
+.ovr-pill{display:inline-block;margin:0 0 16px;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14.5px;line-height:1.35;
+  color:#1a0640;background:linear-gradient(135deg,#fff27a,#ffd21f 55%,#ffb000);box-shadow:0 0 18px rgba(255,200,40,.55);border:2px solid #fff6c2}
+.ovr-pill[hidden]{display:none}
+.ovr-form{display:flex;flex-direction:column;gap:16px}
+.ovr-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.ovr-grid{grid-template-columns:1fr 1fr}}
+.ovr-field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;letter-spacing:.4px;color:#e8e2ff}
+.ovr-field input,.ovr-field select,.ovr-field textarea{width:100%;padding:12px 14px;border-radius:8px;border:2px solid rgba(51,240,255,.45);
+  background:#0b0426;color:#fff;font:inherit;font-weight:500;font-size:16px}
+.ovr-field select{appearance:auto;cursor:pointer}
+.ovr-field select option{background:#0b0426;color:#fff}
+.ovr-field select.is-picked{border-color:#ffd21f;box-shadow:0 0 0 3px rgba(255,210,31,.28),0 0 16px rgba(255,190,40,.35)}
+.ovr-field textarea{resize:vertical;min-height:84px}
+.ovr-plats{border:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.ovr-plats legend{font-size:14px;font-weight:700;letter-spacing:.4px;color:#e8e2ff;margin-bottom:8px;padding:0}
+.ovr-plat{position:relative;cursor:pointer}
+.ovr-plat input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ovr-plat span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;border:2px solid rgba(51,240,255,.4);
+  background:rgba(51,240,255,.06);color:#fff;font-family:"AntonL",Impact,sans-serif;font-size:17px;letter-spacing:1px;text-transform:uppercase;transition:background .15s,border-color .15s}
+.ovr-plat svg{width:20px;height:20px;fill:currentColor}
+.ovr-plat input:checked + span{background:linear-gradient(135deg,#1fa3ff,#c13cff);border-color:#fff;box-shadow:0 0 14px rgba(193,60,255,.6)}
+.ovr-plat input:focus-visible + span{outline:3px solid var(--yellow);outline-offset:2px}
+.ovr-actions{justify-content:flex-start;margin-top:2px}
+.ovr-note{font-size:13px;color:var(--muted)}
+@keyframes ovrFlash{0%{box-shadow:0 0 0 0 rgba(255,210,31,.0)}30%{box-shadow:0 0 0 4px rgba(255,210,31,.85),0 0 40px rgba(255,190,40,.6)}100%{box-shadow:0 0 0 0 rgba(255,210,31,0)}}
+.ovr.ovr-flash{animation:ovrFlash 1.6s ease-out}

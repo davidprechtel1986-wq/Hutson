@@ -225,6 +225,42 @@
     <a class="btn discord" href="https://discord.gg/erUT47vMTK" target="_blank" rel="noopener"><svg><use href="#i-discord"/></svg>Im Discord bewerben</a>
     <a class="btn mail mailto" data-subject="Bewerbung Agentur videospiel.tv"><svg><use href="#i-mail"/></svg>Per E-Mail bewerben</a>
   </div>
+
+  <!-- Wunsch-Overlay anfragen (1-Klick aus dem Overlay-Katalog) -->
+  <div class="hud ovr" id="overlay-anfrage">
+    <span class="tick tl"></span><span class="tick br"></span>
+    <span class="kicker">HUTSON Agency · Kostenlos ab 01.01.2027</span>
+    <h3 class="ovr-title" id="ovrTitle">Wunsch-Overlay anfragen</h3>
+    <p class="ovr-lead">Wähle dein Lieblingsdesign aus dem <a href="#overlays">Overlay-Katalog</a> und deine Plattform(en). Mit „Anfrage per E-Mail senden“ öffnet sich dein E-Mail-Programm mit einer fertig ausgefüllten Anfrage – du musst sie nur noch abschicken. Alternativ kannst du dich <a href="https://discord.gg/erUT47vMTK" target="_blank" rel="noopener">im Discord</a> melden.</p>
+    <p class="ovr-pill" id="ovPill" role="status" aria-live="polite" hidden></p>
+    <form class="ovr-form" id="overlayRequestForm" novalidate>
+      <div class="ovr-grid">
+        <label class="ovr-field">
+          <span>Dein Name / Streamer-Name</span>
+          <input type="text" id="ovrName" name="name" autocomplete="nickname" placeholder="z. B. MaxMustermann">
+        </label>
+        <label class="ovr-field">
+          <span>Wunsch-Overlay (kostenlos ab 01.01.2027)</span>
+          <select id="ovSelect" name="overlay"></select>
+        </label>
+      </div>
+      <fieldset class="ovr-plats">
+        <legend>Plattform(en)</legend>
+        <label class="ovr-plat"><input type="checkbox" name="platform" value="TikTok"><span><svg><use href="#i-tiktok"/></svg>TikTok</span></label>
+        <label class="ovr-plat"><input type="checkbox" name="platform" value="Twitch"><span><svg><use href="#i-twitch"/></svg>Twitch</span></label>
+        <label class="ovr-plat"><input type="checkbox" name="platform" value="YouTube"><span><svg><use href="#i-youtube"/></svg>YouTube</span></label>
+      </fieldset>
+      <label class="ovr-field">
+        <span>Nachricht (optional)</span>
+        <textarea id="ovrMsg" name="message" rows="3" placeholder="z. B. Wünsche, Farben oder dein Kanal-Link"></textarea>
+      </label>
+      <div class="cta-row ovr-actions">
+        <button class="btn gold" type="submit">Anfrage per E-Mail senden</button>
+        <a class="btn discord" id="ovrDiscord" href="https://discord.gg/erUT47vMTK" target="_blank" rel="noopener"><svg><use href="#i-discord"/></svg>Im Discord anfragen</a>
+      </div>
+      <p class="ovr-note">Kostenlos für alle HUTSON-Agency-Streamer ab 01.01.2027 – 0 € Gebühren, kein Vertrag, keine Provision.</p>
+    </form>
+  </div>
 </section>
 
 <!-- PROJEKTE -->
@@ -306,6 +342,7 @@
   <button class="x" type="button" aria-label="Schließen">✕</button>
   <button class="prev" type="button" aria-label="Vorheriges Bild">‹</button>
   <img id="lbImg" alt=""><div class="cap" id="lbCap"></div>
+  <button class="btn gold lb-ask" id="lbAsk" type="button" hidden>Dieses Overlay anfragen</button>
   <button class="next" type="button" aria-label="Nächstes Bild">›</button>
 </div>
 

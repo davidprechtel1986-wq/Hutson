@@ -256,17 +256,119 @@
 
   /* ---------- Einblend-Animation ---------- */
 
-  /* ---------- Overlay-Katalog (20 Studio-Designs) + Lightbox ---------- */
   var OV = (S.overlays||[]).filter(function(o){return has(o.src)});
+  /* ---------- Wunsch-Overlay anfragen (1-Klick-Auswahl) ---------- */
+  var SMALL_WORDS = { "und": 1, "&": 1 };
+  function ovLabel(o){
+    return String(o.name||"").split(/\s+/).map(function(w, i){
+      if (/^\d+s$/i.test(w)) return w.toLowerCase();
+      if (/^HUTSON$/i.test(w) || /^LIVE$/i.test(w) || /^FPS$/i.test(w) || /^GTA$/i.test(w) || /^\d+$/.test(w)) return w.toUpperCase();
+      if (w.indexOf("-") > 0) return w.split("-").map(function(x){ return x.charAt(0).toUpperCase() + x.slice(1).toLowerCase(); }).join("-");
+      if (i > 0 && SMALL_WORDS[w.toLowerCase()]) return w.toLowerCase();
+      return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+    }).join(" ");
+  }
+  function ovOptionText(o){ return "#" + o.num + " " + ovLabel(o); }
+  function ovByNum(n){
+    n = String(n == null ? "" : n).trim();
+    if (!/^\d{1,2}$/.test(n)) return null;
+    n = ("0" + n).slice(-2);
+    for (var i = 0; i < OV.length; i++) if (OV[i].num === n) return OV[i];
+    return null;
+  }
+  var ovSelect = $("ovSelect"), ovPill = $("ovPill"), ovForm = $("overlayRequestForm"), lbAsk = $("lbAsk");
+  if (ovSelect) {
+    ovSelect.innerHTML = '<option value="beratung">Noch kein bestimmtes / Beratung</option>' +
+      OV.map(function(o){ return '<option value="'+esc(o.num)+'">'+esc(ovOptionText(o))+'</option>'; }).join("") +
+      '<option value="custom">Individuelles Wunschdesign (Custom)</option>';
+  }
+  function ovSelectedText(){
+    if (!ovSelect) return "";
+    var v = ovSelect.value;
+    if (v === "beratung") return "";
+    return ovSelect.options[ovSelect.selectedIndex] ? ovSelect.options[ovSelect.selectedIndex].textContent : "";
+  }
+  function updateOvPill(){
+    if (!ovPill || !ovSelect) return;
+    var v = ovSelect.value, txt = "";
+    if (v === "custom") txt = "Ausgewählt: Individuelles Wunschdesign (Custom) — Kostenlos für HUTSON-Streamer ab 01.01.2027";
+    else if (v !== "beratung") {
+      var o = ovByNum(v);
+      if (o) txt = "Ausgewählt: " + ovOptionText(o) + " — Kostenlos für HUTSON-Streamer ab 01.01.2027";
+    }
+    ovPill.textContent = txt ? "✓ " + txt : "";
+    ovPill.hidden = !txt;
+    if (ovSelect) ovSelect.classList.toggle("is-picked", !!txt);
+  }
+  function setOverlay(value){
+    if (!ovSelect) return;
+    var ok = false;
+    for (var i = 0; i < ovSelect.options.length; i++) if (ovSelect.options[i].value === value) ok = true;
+    ovSelect.value = ok ? value : "beratung";
+    updateOvPill();
+  }
+  function requestOverlay(num){
+    var o = ovByNum(num);
+    if (!o) return;
+    if (lb) lb.classList.remove("on");
+    setOverlay(o.num);
+    var target = $("overlay-anfrage") || $("bewerben");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.classList.remove("ovr-flash"); void target.offsetWidth; target.classList.add("ovr-flash");
+    }
+    try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])overlay=[^&]*&?/, "$1").replace(/[?&]$/, "") + "#bewerben"); } catch (e) {}
+    setTimeout(function(){ if (ovSelect) ovSelect.focus({ preventScroll: true }); }, 700);
+  }
+  if (ovSelect) ovSelect.addEventListener("change", updateOvPill);
+
+  /* Lightbox: Anfrage-Button nur bei Overlay-Bildern zeigen */
+  function syncLbAsk(){
+    if (!lbAsk) return;
+    var item = LBL && LBL[cur];
+    var isOv = !!(lb && lb.classList.contains("on") && item && item.ov);
+    lbAsk.hidden = !isOv;
+    if (isOv) { lbAsk.dataset.ov = item.ov; lbAsk.setAttribute("aria-label", "Dieses Overlay anfragen: #" + item.ov); }
+  }
+  if (lbAsk) {
+    lbAsk.onclick = function(e){ e.stopPropagation(); requestOverlay(lbAsk.dataset.ov); };
+    var _show = show;
+    show = function(i, list){ _show(i, list); syncLbAsk(); };
+    new MutationObserver(syncLbAsk).observe(lb, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  /* Formular: Anfrage als vorausgefüllte E-Mail (wie die übrigen mailto-Buttons) */
+  if (ovForm) {
+    ovForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = ($("ovrName") && $("ovrName").value.trim()) || "";
+      var msg = ($("ovrMsg") && $("ovrMsg").value.trim()) || "";
+      var plats = Array.prototype.map.call(ovForm.querySelectorAll('input[name="platform"]:checked'), function(c){ return c.value; });
+      var v = ovSelect ? ovSelect.value : "beratung";
+      var ovText = v === "beratung" ? "Noch kein bestimmtes / Beratung" : ovSelectedText();
+      var subject = "Wunsch-Overlay anfragen" + (v !== "beratung" ? ": " + ovText : "");
+      var body = "Hallo HUTSON LIVE,\n\nich möchte ein Wunsch-Overlay anfragen (kostenlos ab 01.01.2027).\n\n" +
+        "Wunsch-Overlay: " + ovText + "\n" +
+        "Plattform(en): " + (plats.length ? plats.join(", ") : "-") + "\n" +
+        "Name / Streamer-Name: " + (name || "-") + "\n" +
+        (msg ? "\nNachricht:\n" + msg + "\n" : "") +
+        "\nViele Grüße" + (name ? "\n" + name : "");
+      if (!has(S.email)) return;
+      location.href = "mailto:" + S.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  }
+
+  /* ---------- Overlay-Katalog (20 Studio-Designs) + Lightbox ---------- */
   var ovGrid = $("overlayGrid"), ovFilters = $("ovFilters");
   if (ovGrid && OV.length) {
     var renderOv = function(cat) {
       var list = (cat && cat !== "all") ? OV.filter(function(o){return o.cat === cat}) : OV;
       var lbList = list.map(function(o){
-        return { src: o.src, title: "#" + o.num + " — " + o.name + " (" + o.genre + ") · " + o.desc };
+        return { src: o.src, title: "#" + o.num + " — " + o.name + " (" + o.genre + ") · " + o.desc, ov: o.num };
       });
       ovGrid.innerHTML = list.map(function(o, i){
-        return '<button type="button" class="ov-card" data-i="'+i+'" aria-label="Overlay #'+esc(o.num)+' '+esc(o.name)+' vergrößern">' +
+        return '<article class="ov-card" data-ov="'+esc(o.num)+'">' +
+          '<button type="button" class="ov-open" data-i="'+i+'" aria-label="Overlay #'+esc(o.num)+' '+esc(o.name)+' vergrößern">' +
           '<div class="ov-thumb">' +
             '<img src="'+esc(o.src)+'" alt="Stream-Overlay #'+esc(o.num)+' '+esc(o.name)+'" loading="lazy" width="960" height="540">' +
             '<span class="ov-num">#'+esc(o.num)+'</span>' +
@@ -276,10 +378,14 @@
             '<div class="ov-title">'+esc(o.name)+'</div>' +
             '<div class="ov-desc">'+esc(o.desc)+'</div>' +
           '</div>' +
-        '</button>';
+          '</button>' +
+          '<button type="button" class="ov-ask" data-ov="'+esc(o.num)+'" aria-label="Dieses Overlay anfragen: #'+esc(o.num)+' '+esc(ovLabel(o))+'">Dieses Overlay anfragen</button>' +
+        '</article>';
       }).join("");
       ovGrid.onclick = function(e){
-        var b = e.target.closest(".ov-card");
+        var ask = e.target.closest(".ov-ask");
+        if (ask) { requestOverlay(ask.dataset.ov); return; }
+        var b = e.target.closest(".ov-open");
         if (b) show(+b.dataset.i, lbList);
       };
     };
@@ -322,4 +428,12 @@
       navToggle.textContent = "Menü";
     });
   }
+  /* Deep-Link: ?overlay=01 .. ?overlay=20 wählt das Overlay im Formular vor */
+  (function(){
+    var m = /[?&]overlay=([^&#]*)/.exec(location.search);
+    if (!m) { updateOvPill(); return; }
+    var o = ovByNum(decodeURIComponent(m[1]));
+    if (o) setOverlay(o.num); else updateOvPill();
+  })();
+
 })();
