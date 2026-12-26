@@ -710,3 +710,18 @@ footer small{color:#9a92c4}
 .ovr-note{font-size:13px;color:var(--muted)}
 @keyframes ovrFlash{0%{box-shadow:0 0 0 0 rgba(255,210,31,.0)}30%{box-shadow:0 0 0 4px rgba(255,210,31,.85),0 0 40px rgba(255,190,40,.6)}100%{box-shadow:0 0 0 0 rgba(255,210,31,0)}}
 .ovr.ovr-flash{animation:ovrFlash 1.6s ease-out}
+
+
+/* ---------- Ko-fi Support ---------- */
+.btn.kofi{background:linear-gradient(120deg,#ff7a72,#ff5e5b 55%,#e8453f);color:#fff;filter:drop-shadow(0 6px 16px rgba(255,94,91,.45));text-align:left}
+.btn.kofi:hover{filter:drop-shadow(0 8px 22px rgba(255,94,91,.7)) brightness(1.06)}
+.btn.kofi span{display:flex;flex-direction:column;line-height:1.05}
+.btn.kofi small{font-family:inherit;font-size:11px;letter-spacing:.6px;text-transform:none;opacity:.92;margin-top:3px;font-weight:400}
+.kofi-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 22px;margin:0 0 20px;border:1px solid rgba(255,94,91,.45);box-shadow:0 0 0 1px rgba(255,94,91,.12),0 0 28px -10px rgba(255,94,91,.55)}
+.kofi-copy{flex:1 1 280px;min-width:0}
+.kofi-title{display:block;font-family:"AntonL",Impact,sans-serif;font-size:26px;letter-spacing:1px;text-transform:uppercase;color:#fff;margin-bottom:6px}
+.kofi-copy p{margin:0;color:#ddd5ff}
+.kofi-box .btn.kofi{flex:0 0 auto}
+footer nav a.kofi-link{color:#ff8a84;font-weight:700}
+footer nav a.kofi-link:hover{color:#ffb3af}
+@media(max-width:620px){.kofi-box{flex-direction:column;align-items:stretch;text-align:center}.kofi-box .btn.kofi{width:100%}.hero .btns .btn.kofi{flex-basis:100%}}
