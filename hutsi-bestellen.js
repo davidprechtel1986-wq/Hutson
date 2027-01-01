@@ -32,11 +32,18 @@
   }
   function syncShip(){
     var isCd = selected("product") === "cd";
+    var digitalBox = document.getElementById("digitalConsentBox");
+    var digitalConsent = document.getElementById("digitalConsent");
     shipBox.hidden = !isCd;
     ["street","zip","city"].forEach(function(id){
       var el = document.getElementById(id);
       if (el) el.required = isCd;
     });
+    if (digitalBox) digitalBox.hidden = isCd;
+    if (digitalConsent) {
+      digitalConsent.required = !isCd;
+      if (isCd) digitalConsent.checked = false;
+    }
   }
 
   form.querySelectorAll('input[name="product"]').forEach(function(r){
@@ -63,6 +70,7 @@
     var drawing = DRAWING[selected("drawing")] || "neutral";
     var message = val("message");
     var agree = document.getElementById("agree");
+    var digitalConsent = document.getElementById("digitalConsent");
 
     if (!child) { showError("Bitte den Vornamen des Kindes eintragen."); document.getElementById("childName").focus(); return; }
     if (!parent) { showError("Bitte den Namen eines Elternteils eintragen."); document.getElementById("parentName").focus(); return; }
@@ -75,6 +83,11 @@
       }
     }
     if (!agree.checked) { showError("Bitte den rechtlichen Hinweisen zustimmen."); agree.focus(); return; }
+    if (productKey !== "cd" && (!digitalConsent || !digitalConsent.checked)) {
+      showError("Bitte der sofortigen Bereitstellung der digitalen Inhalte zustimmen.");
+      if (digitalConsent) digitalConsent.focus();
+      return;
+    }
     if (!has(S.email)) { showError("Die Kontaktadresse fehlt gerade. Bitte später erneut versuchen."); return; }
 
     var subject = "Hutsi-Bestellung: " + product.label.replace("[Name]", child);
@@ -105,6 +118,9 @@
     }
     lines.push("");
     lines.push("Ich habe AGB, Widerrufsbelehrung und Datenschutz gelesen und stimme zu.");
+    if (productKey !== "cd") {
+      lines.push("Ich stimme ausdrücklich zu, dass mit der Bereitstellung der digitalen Inhalte vor Ablauf der Widerrufsfrist begonnen wird. Mir ist bekannt, dass ich dadurch mit Beginn der Bereitstellung mein Widerrufsrecht verliere.");
+    }
     lines.push("");
     lines.push("Viele Grüße");
     lines.push(parent);

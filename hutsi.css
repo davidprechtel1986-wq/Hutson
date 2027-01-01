@@ -184,10 +184,25 @@ h3{font-size:26px;color:#fff;margin:8px 0 6px}
 .check{display:flex;gap:10px;align-items:flex-start;color:var(--muted)}
 .check input{margin-top:6px;flex:none}
 .form-error{padding:12px 14px;border-radius:16px;background:rgba(255,120,120,.16);color:#ffd4d4;font-weight:700}
-.form-error[hidden],.ship[hidden]{display:none}
-.legal-page{padding-top:28px}
-.legal-note ul{margin:8px 0 0 1.1rem;display:grid;gap:8px}
-.top .btn.ghost{margin-left:auto;min-height:42px;padding:8px 14px;font-size:15px}
+.form-error[hidden],.ship[hidden],.check[hidden]{display:none}
+.legal-page{padding-top:28px;padding-bottom:24px}
+.legal-page h1{margin-bottom:8px;font-size:clamp(28px,8vw,56px);overflow-wrap:anywhere;line-height:1.05}
+.top .btn.ghost{white-space:nowrap}
+.legal-page h2{font-size:clamp(26px,5vw,34px);margin:28px 0 10px}
+.legal-page h3{font-size:22px;margin:18px 0 8px}
+.legal-page p,.legal-page li{color:var(--muted);margin-bottom:10px}
+.legal-page ul,.legal-page ol{margin:0 0 12px 1.2rem;display:grid;gap:6px}
+.legal-stand{color:var(--gold);font-weight:800;margin-bottom:16px}
+.legal-card{
+  padding:18px;border-radius:28px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+}
+.legal-form{
+  margin-top:12px;padding:16px;border-radius:20px;border:1px dashed rgba(240,201,106,.45);
+  display:grid;gap:8px;
+}
+.legal-form p{margin:0}
+.top .btn.ghost{margin-left:auto;min-height:42px;padding:8px 14px;font-size:15px;white-space:nowrap}
 @media(min-width:720px){
   .field-row{grid-template-columns:1fr 1fr}
   .preview-grid{grid-template-columns:1fr 1fr;align-items:start}
