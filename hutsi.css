@@ -1,0 +1,175 @@
+/* Hutsi & seine Freunde – Kinder- und Familienseite
+   Weiches Neon: dunkles Lila, Teal, warmes Gold, runde Formen */
+@font-face{font-family:"Lucky";src:url("LuckiestGuy-Regular.ttf") format("truetype");font-display:swap}
+:root{
+  --bg:#16102a;
+  --bg2:#1e1636;
+  --card:#241b3d;
+  --ink:#f7f2ff;
+  --muted:#d5ccec;
+  --teal:#7eefe0;
+  --teal-deep:#1f8f84;
+  --gold:#f0c96a;
+  --gold-ink:#2a1c08;
+  --purple:#c4a6ff;
+  --line:rgba(196,166,255,.28);
+  --shadow:0 18px 40px -24px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  min-height:100vh;
+  color:var(--ink);
+  background:var(--bg);
+  font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal)}
+.skip{
+  position:absolute;left:12px;top:-48px;z-index:80;
+  padding:10px 14px;border-radius:999px;background:var(--gold);color:var(--gold-ink);
+  font-weight:700;text-decoration:none;
+}
+.skip:focus{top:12px}
+.glow{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(70% 50% at 10% 0%,rgba(126,239,224,.16),transparent 60%),
+    radial-gradient(60% 45% at 90% 8%,rgba(196,166,255,.2),transparent 62%),
+    radial-gradient(50% 40% at 50% 100%,rgba(240,201,106,.1),transparent 70%),
+    var(--bg);
+}
+
+.top{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;
+  background:rgba(22,16,42,.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  font-family:"Lucky",Impact,sans-serif;font-size:26px;letter-spacing:.6px;
+  color:var(--ink);text-decoration:none;white-space:nowrap;
+}
+.brand span{color:var(--gold)}
+.menu-btn{
+  margin-left:auto;padding:10px 16px;border-radius:999px;cursor:pointer;
+  border:1.5px solid rgba(126,239,224,.55);background:rgba(126,239,224,.08);
+  color:var(--ink);font:700 16px/1 system-ui,sans-serif;
+}
+.menu{display:none}
+.menu a{
+  color:var(--ink);text-decoration:none;font-weight:700;font-size:18px;
+  padding:10px 12px;border-radius:14px;
+}
+.menu a:hover,.menu a:focus-visible{background:rgba(126,239,224,.12);color:var(--teal)}
+.menu .back{color:var(--gold)}
+@media(min-width:860px){
+  .menu-btn{display:none}
+  .menu{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 6px;margin-left:auto}
+  .menu a{font-size:16px;padding:8px 12px}
+}
+@media(max-width:859px){
+  .top.is-open .menu{
+    display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;
+    padding:8px 16px 16px;background:#1a1330;border-bottom:1px solid var(--line);
+  }
+}
+
+main{width:min(1080px,100%);margin:0 auto;padding:0 16px 24px}
+.hero{
+  display:grid;gap:24px;align-items:center;
+  padding:28px 0 12px;
+}
+.hero-copy{order:2}
+.hero-shot{order:1;margin:0 auto;width:min(78vw,280px)}
+.hero-shot img{
+  width:100%;aspect-ratio:1;object-fit:cover;object-position:center 42%;
+  border-radius:36px;
+  box-shadow:0 0 0 4px rgba(240,201,106,.35),0 0 40px rgba(126,239,224,.18),var(--shadow);
+}
+.eyebrow{
+  display:inline-block;margin-bottom:10px;padding:6px 12px;border-radius:999px;
+  background:rgba(126,239,224,.12);color:var(--teal);font-size:14px;font-weight:700;
+}
+h1,h2,h3{font-family:"Lucky",Impact,sans-serif;font-weight:400;letter-spacing:.4px;line-height:1.15}
+h1{font-size:clamp(40px,10vw,68px);color:var(--gold);margin-bottom:12px}
+h2{font-size:clamp(32px,7vw,48px);color:var(--gold);margin-bottom:10px}
+h3{font-size:26px;color:#fff;margin:8px 0 6px}
+.intro,.lead,.friend p,.sample p,.soon-card p,.interest p,.parent-note p,.parent-note li,.foot p{
+  color:var(--muted);
+}
+.intro{font-size:19px;max-width:38rem;margin-bottom:20px}
+.lead{max-width:42rem;margin-bottom:22px}
+.hero-actions,.interest{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:12px 20px;border-radius:999px;
+  text-decoration:none;font-weight:800;font-size:17px;border:0;cursor:pointer;
+}
+.btn.gold{background:var(--gold);color:var(--gold-ink)}
+.btn.gold:hover,.btn.gold:focus-visible{filter:brightness(1.06)}
+.btn.ghost{
+  background:transparent;color:var(--ink);
+  box-shadow:inset 0 0 0 2px rgba(126,239,224,.7);
+}
+.btn:focus-visible,.menu a:focus-visible,.menu-btn:focus-visible,.foot a:focus-visible,audio:focus-visible{
+  outline:3px solid var(--teal);outline-offset:3px;
+}
+
+.block{padding:36px 0}
+.friends{
+  list-style:none;display:grid;gap:14px;grid-template-columns:1fr;
+}
+.friend,.sample,.soon-card,.interest,.parent-note{
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  border:1px solid var(--line);border-radius:28px;padding:18px;
+  box-shadow:var(--shadow);
+}
+.face,.face-photo{
+  width:84px;height:84px;border-radius:50%;
+  display:grid;place-items:center;font-size:42px;line-height:1;
+  background:radial-gradient(circle at 30% 25%,rgba(240,201,106,.28),rgba(126,239,224,.12) 55%,rgba(36,27,61,.9));
+  box-shadow:inset 0 0 0 2px rgba(240,201,106,.28);
+}
+.face-photo{object-fit:cover;object-position:50% 18%}
+.friend p{font-size:16.5px}
+
+.samples,.soon-grid{display:grid;gap:14px}
+.sample-kind,.soon-badge{
+  display:inline-block;padding:4px 10px;border-radius:999px;
+  background:rgba(240,201,106,.16);color:var(--gold);font-size:13px;font-weight:800;
+}
+.sample audio{width:100%;margin-top:14px;min-height:44px}
+.soon-card h3{margin-top:10px}
+.interest{
+  margin-top:18px;flex-direction:column;align-items:flex-start;
+}
+.interest h3{margin:0}
+.parent-note ul{margin:12px 0 0 1.1rem;display:grid;gap:6px}
+.parent-note li{color:var(--muted)}
+
+.foot{
+  margin-top:12px;padding:28px 16px 40px;text-align:center;
+  border-top:1px solid var(--line);background:rgba(14,10,28,.7);
+}
+.foot-brand{font-family:"Lucky",Impact,sans-serif;font-size:28px;color:var(--gold);margin-bottom:6px}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:14px}
+.foot a{color:#efe8ff;font-weight:700;text-decoration:none}
+.foot a:hover{color:var(--teal)}
+
+@media(min-width:640px){
+  .friends{grid-template-columns:repeat(2,1fr)}
+  .samples,.soon-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:900px){
+  .hero{grid-template-columns:1.15fr .85fr;padding-top:48px;gap:36px}
+  .hero-copy{order:1}
+  .hero-shot{order:2;width:100%;max-width:420px}
+  .friends{grid-template-columns:repeat(3,1fr)}
+  .soon-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
