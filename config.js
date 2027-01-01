@@ -260,6 +260,19 @@ window.SITE = {
         { src: "hutsi-mascot.jpg", title: "Hutsi LIVE – der KI-Stream-Begleiter" },
         { src: "hutsi-mascot-original.jpg", title: "Hutsi im HUTSON-LIVE-Hoodie" }
       ]
+    },
+    {
+      title: "Hutsi & Freunde Bücher",
+      tag: "Kinderbücher · Malen, Rätseln & Vorlesen",
+      logo: "assets/hutsi/hutsi-buch-malbuch.jpg",
+      text: "Die Bücher von Hutsi & Freunde: Malbuch, Vorlese-Malbuch, Rätselbuch und die Bilderbücher von Hutsis Abenteuer. Geschrieben von David Prechtel, als Taschenbuch über Amazon KDP – bald erhältlich.",
+      facts: ["Ab 3 Jahren", "5 Titel", "Bald bei Amazon"],
+      servers: [],
+      buttons: [
+        { label: "Zu den Hutsi-Büchern", url: "hutsi-buecher.html", style: "gold", icon: "web" },
+        { label: "Zur Familienseite", url: "hutsi.html", style: "ghost", icon: "web" }
+      ],
+      images: []
     }
   ],
 
