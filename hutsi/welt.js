@@ -37,9 +37,11 @@
         visual.className = "friend-photo";
         visual.src = ch.image;
         visual.alt = ch.imageAlt || ch.name;
-        visual.width = 320;
-        visual.height = 320;
-        visual.loading = ch.id === "hutsi" ? "eager" : "lazy";
+        visual.width = ch.imageWidth || 640;
+        visual.height = ch.imageHeight || 640;
+        visual.loading = "lazy";
+        visual.decoding = "async";
+        if (ch.glow) visual.style.setProperty("--ph-glow", ch.glow);
       } else {
         visual = el("div", "friend-placeholder");
         visual.setAttribute("aria-hidden", "true");
