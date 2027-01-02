@@ -265,8 +265,34 @@ h3{font-size:26px;color:#fff;margin:8px 0 6px}
   padding:4px 10px;border-radius:999px;font-size:14px;font-weight:700;
   background:rgba(126,239,224,.1);color:var(--teal);
 }
-.book-card .price{margin-top:12px}
-.book-card .book-buy{margin-top:14px;width:100%}
+.book-card .price{margin-top:8px}
+.book-card .book-buy{margin-top:10px;width:100%}
+.book-formats{display:grid;gap:12px;width:100%;margin-top:auto;padding-top:14px}
+.book-format{
+  width:100%;padding:12px;border-radius:20px;
+  background:rgba(18,14,34,.55);border:1px solid rgba(196,166,255,.2);
+}
+.format-label,.format-badge,.book-kicker{
+  display:inline-block;padding:4px 10px;border-radius:999px;
+  font-size:13px;font-weight:800;
+}
+.format-label{background:rgba(240,201,106,.16);color:var(--gold)!important}
+.format-badge{background:rgba(126,239,224,.14);color:var(--teal)!important}
+.book-kicker{
+  margin-top:14px;background:rgba(240,201,106,.22);color:var(--gold)!important;
+}
+.format-title{margin-top:8px;color:#fff!important;font-weight:700;font-size:16px}
+.format-note{margin-top:6px;font-size:15px}
+.book-buy-small{min-height:44px;font-size:16px}
+.btn.ghost:disabled,.btn.ghost[aria-disabled="true"]{
+  color:#d5ccec;box-shadow:inset 0 0 0 1.5px rgba(126,239,224,.4);
+}
+.book-card.featured{
+  border-color:rgba(240,201,106,.45);
+  box-shadow:0 0 0 1px rgba(240,201,106,.18),var(--shadow);
+}
+.book-card.featured .book-badge{margin-top:8px}
+.book-copy{width:100%}
 .books-hero-shot{width:min(78vw,260px)}
 .books-hero-shot img{
   aspect-ratio:3/4;object-fit:contain;object-position:center;
@@ -278,6 +304,7 @@ h3{font-size:26px;color:#fff;margin:8px 0 6px}
 @media(min-width:640px){
   .friends{grid-template-columns:repeat(2,1fr)}
   .samples,.soon-grid,.shop-grid,.book-grid{grid-template-columns:repeat(2,1fr)}
+  .book-card.featured{grid-column:1 / -1}
 }
 @media(min-width:900px){
   .hero{grid-template-columns:1.15fr .85fr;padding-top:48px;gap:36px}
@@ -289,6 +316,13 @@ h3{font-size:26px;color:#fff;margin:8px 0 6px}
   .soon-grid.two{grid-template-columns:repeat(2,1fr)}
   .shop-grid{grid-template-columns:repeat(4,1fr)}
   .book-grid{grid-template-columns:repeat(3,1fr)}
+  .book-card.featured{
+    grid-column:1 / -1;
+    display:grid;grid-template-columns:minmax(220px,300px) 1fr;
+    gap:22px;align-items:center;
+  }
+  .book-card.featured .book-cover{max-width:300px}
+  .book-card.featured .book-kicker{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
