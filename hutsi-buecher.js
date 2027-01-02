@@ -1,4 +1,7 @@
-/* Hutsi-Bücher: Formate und Amazon-Links an einer Stelle.
+/* Hutsi-Bücher: Katalog, Formate und Amazon-Links an einer Stelle.
+   Die Bücherseite und die Hutsi-Welt (/hutsi/) lesen dieselben Daten.
+   Anzeigenfelder (Titel, Cover, Text) und Formate hier pflegen.
+
    Jedes Buch hat Formate (paperback / ebook / hardcover) mit:
      price  – Anzeigepreis
      isbn   – optional
@@ -8,8 +11,51 @@
      url: "https://www.amazon.de/dp/XXXXXXXXXX",
      ready: true
    Solange ready false ist, bleibt der Button „Bald bei Amazon“ und deaktiviert. */
+window.HUTSI_FORMAT_LABELS = {
+  paperback: "Taschenbuch",
+  ebook: "Kindle-E-Book",
+  hardcover: "Hardcover"
+};
+
+window.HUTSI_BOOK_ORDER = [
+  "sammelband",
+  "malbuch",
+  "vorlese-malbuch",
+  "raetselbuch",
+  "abenteuer-band1",
+  "abenteuer-band2"
+];
+
 window.HUTSI_BOOKS = {
+  sammelband: {
+    title: "Hutsis Abenteuer – Sammelband (Hardcover)",
+    description: "Band 1 und Band 2 in einem gebundenen Buch, plus 8 Ausmalbilder.",
+    cover: "assets/hutsi/hutsi-buch-sammelband-hardcover.jpg",
+    coverAlt: "Cover: Hutsis Abenteuer – Sammelband (Hardcover), Band 1 und 2",
+    coverWidth: 510,
+    coverHeight: 676,
+    badge: "In Prüfung bei Amazon – bald erhältlich",
+    kicker: "Geschenk-Tipp",
+    featured: true,
+    meta: ["3–7 Jahre", "84 Seiten", "ISBN 9798159905543"],
+    formats: {
+      hardcover: {
+        price: "29,99 €",
+        isbn: "9798159905543",
+        url: "https://www.amazon.de/s?k=9798159905543",
+        ready: false
+      }
+    }
+  },
   malbuch: {
+    title: "Hutsi & Freunde – Das große Malbuch",
+    description: "30 Ausmalbilder für Kinder ab 3 Jahren. Hutsi und seine Freunde warten darauf, bunt zu werden.",
+    cover: "assets/hutsi/hutsi-buch-malbuch.jpg",
+    coverAlt: "Cover: Hutsi & Freunde – Das große Malbuch",
+    coverWidth: 681,
+    coverHeight: 880,
+    badge: "In Prüfung bei Amazon – bald erhältlich",
+    meta: ["Ab 3 Jahren", "68 Seiten", "ISBN 9798159748065"],
     formats: {
       paperback: {
         price: "9,99 €",
@@ -20,6 +66,14 @@ window.HUTSI_BOOKS = {
     }
   },
   "vorlese-malbuch": {
+    title: "Hutsi & Freunde – Vorlese-Malbuch: Hutsi und das verlorene Sternenlicht",
+    description: "Eine Gute-Nacht-Geschichte in 20 Kapiteln zum Vorlesen und Ausmalen.",
+    cover: "assets/hutsi/hutsi-buch-vorlese-malbuch.jpg",
+    coverAlt: "Cover: Hutsi & Freunde – Vorlese-Malbuch: Hutsi und das verlorene Sternenlicht",
+    coverWidth: 679,
+    coverHeight: 880,
+    badge: "Bald erhältlich",
+    meta: ["3–7 Jahre", "46 Seiten", "ISBN 9798159757586"],
     formats: {
       paperback: {
         price: "9,99 €",
@@ -31,11 +85,21 @@ window.HUTSI_BOOKS = {
         price: "3,99 €",
         isbn: "",
         url: "",
-        ready: false
+        ready: false,
+        title: "Hutsi und das verlorene Sternenlicht – Eine Gute-Nacht-Geschichte zum Vorlesen",
+        note: "Kindle, auch in Kindle Unlimited"
       }
     }
   },
   raetselbuch: {
+    title: "Hutsi & Freunde – Das große Rätsel- und Malbuch",
+    description: "41 Rätsel – Labyrinthe, Suchbilder, Punkt-zu-Punkt und Wortsuche – plus 10 Ausmalbilder.",
+    cover: "assets/hutsi/hutsi-buch-raetselbuch.jpg",
+    coverAlt: "Cover: Hutsi & Freunde – Das große Rätsel- und Malbuch",
+    coverWidth: 680,
+    coverHeight: 880,
+    badge: "Demnächst",
+    meta: ["Ab 4 Jahren", "62 Seiten"],
     formats: {
       paperback: {
         price: "9,99 €",
@@ -46,6 +110,14 @@ window.HUTSI_BOOKS = {
     }
   },
   "abenteuer-band1": {
+    title: "Hutsis Abenteuer – Band 1: Das große Abenteuer im Neonwald",
+    description: "Ein farbiges Bilderbuch zum Vorlesen. Hutsi und seine Freunde erleben ihr großes Abenteuer im Neonwald.",
+    cover: "assets/hutsi/hutsi-buch-abenteuer-band1.jpg",
+    coverAlt: "Cover: Hutsis Abenteuer – Band 1: Das große Abenteuer im Neonwald",
+    coverWidth: 678,
+    coverHeight: 680,
+    badge: "Demnächst",
+    meta: ["3–7 Jahre", "34 Seiten"],
     formats: {
       paperback: {
         price: "14,99 €",
@@ -57,11 +129,20 @@ window.HUTSI_BOOKS = {
         price: "4,99 €",
         isbn: "",
         url: "",
-        ready: false
+        ready: false,
+        note: "Kindle Unlimited"
       }
     }
   },
   "abenteuer-band2": {
+    title: "Hutsis Abenteuer – Band 2: Das Abenteuer am Glitzerfluss",
+    description: "Ein farbiges Winter-Bilderbuch zum Vorlesen. Hutsi und seine Freunde folgen dem Glitzerfluss.",
+    cover: "assets/hutsi/hutsi-buch-abenteuer-band2.jpg",
+    coverAlt: "Cover: Hutsis Abenteuer – Band 2: Das Abenteuer am Glitzerfluss",
+    coverWidth: 678,
+    coverHeight: 680,
+    badge: "Demnächst",
+    meta: ["3–7 Jahre", "34 Seiten"],
     formats: {
       paperback: {
         price: "14,99 €",
@@ -73,24 +154,16 @@ window.HUTSI_BOOKS = {
         price: "4,99 €",
         isbn: "",
         url: "",
-        ready: false
-      }
-    }
-  },
-  sammelband: {
-    formats: {
-      hardcover: {
-        price: "29,99 €",
-        isbn: "9798159905543",
-        url: "https://www.amazon.de/s?k=9798159905543",
-        ready: false
+        ready: false,
+        note: "Demnächst"
       }
     }
   }
 };
 
-(function(){
+window.HUTSI_APPLY_BOOK_FORMATS = function(root){
   var books = window.HUTSI_BOOKS || {};
+  var scope = root || document;
 
   function applyFormat(block, format){
     if (!block || !format) return;
@@ -117,7 +190,7 @@ window.HUTSI_BOOKS = {
     }
   }
 
-  document.querySelectorAll("[data-book-id]").forEach(function(card){
+  scope.querySelectorAll("[data-book-id]").forEach(function(card){
     var id = card.getAttribute("data-book-id");
     var book = books[id] || {};
     var formats = book.formats || {};
@@ -125,4 +198,14 @@ window.HUTSI_BOOKS = {
       applyFormat(block, formats[block.getAttribute("data-format")]);
     });
   });
+};
+
+(function(){
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function(){
+      window.HUTSI_APPLY_BOOK_FORMATS(document);
+    });
+  } else {
+    window.HUTSI_APPLY_BOOK_FORMATS(document);
+  }
 })();
